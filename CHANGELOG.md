@@ -1,0 +1,33 @@
+# Changelog
+
+Todos los cambios relevantes de este proyecto se documentan aquí.
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones según [SemVer](https://semver.org/lang/es/).
+
+## [Unreleased]
+
+### Added
+- El admin puede **quitar a una persona** de la lista antes del sorteo (`admin_remove_participant`). Se borran sus regalos y queda en `removed_users`, por lo que no puede volver a registrarse.
+
+- Páginas `privacidad.html` y `terminos.html` (build multipágina de Vite) y pie con sus links. Google las exige para publicar la app OAuth en producción.
+
+### Changed
+- Se eliminó el código de invitación: cualquier cuenta de Google puede registrarse. Se quitaron `event.invite_code`, `admin_regenerate_invite_code` y `src/invite.ts`. `save_wishlist` ya no recibe código.
+- El panel muestra "Link para compartir" (la URL de la app) en lugar del link de invitación.
+
+## [0.1.0] - 2026-12-15
+
+### Added
+- Proyecto base: Vite + TypeScript sin framework, desplegable en GitHub Pages (`.github/workflows/deploy.yml`).
+- Login con Google vía Supabase Auth (PKCE).
+- Registro con código de invitación (`?invitacion=CODIGO`), nombre y 3 regalos con link opcional; edición y salida mientras el registro esté abierto.
+- Panel del organizador: conteo, validación de número par, link de invitación, abrir/cerrar registro, regenerar código, sorteo, reenvío de correos y deshacer sorteo.
+- Sorteo en parejas mutuas al azar (`admin_draw`) con aleatoriedad criptográfica.
+- Correo a cada participante con su pareja y sus regalos, vía Brevo desde SQL (`pg_net` + Vault).
+- Migración `supabase/migrations/0001_init.sql` con tablas, RLS y funciones RPC; plantilla `supabase/setup.example.sql`.
+- Pruebas de base de datos con PGlite (`npm run test:sql`): permisos, RLS, sorteo, escape de HTML en correos.
+- Documentación: README, AGENTS, CLAUDE, DESIGN y CHANGELOG.
+
+### Security
+- Escrituras solo vía funciones `SECURITY DEFINER`; lectura limitada por RLS a la fila propia y a la de la pareja.
+- El panel de admin no expone regalos ni parejas.
+- Sin `innerHTML` con datos de usuario; links filtrados a `http(s)`; HTML del correo escapado.
