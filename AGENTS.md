@@ -93,9 +93,13 @@ Con cada cambio relevante, actualiza en el mismo commit:
 ## Pendientes / roadmap
 
 - [x] Crear el proyecto en Supabase (`qhkdgxanrrmrtiisjzjd`) y aplicar `0001_init.sql`.
-- [ ] Ejecutar `setup.sql` (admin, remitente, key de Brevo).
-- [ ] Configurar el OAuth de Google (Google Cloud + Supabase). Para publicarla en producción se necesitan la página principal y los links de privacidad y condiciones desplegados en Pages.
-- [ ] Crear la cuenta de Brevo y verificar el remitente.
+- [x] Ejecutar `setup.sql` (admin, remitente, key de Brevo) y las migraciones `0002` y `0003`.
+- [x] Configurar el OAuth de Google (Google Cloud + Supabase). Para publicarla en producción se necesitan la página principal y los links de privacidad y condiciones desplegados en Pages.
+- [x] Crear la cuenta de Brevo y verificar el remitente (Gmail; los correos llegan a la bandeja de entrada).
 - [x] Crear el repo en GitHub (`JustLearningMX/intercambio-regalos`, público), poner las variables y activar Pages con GitHub Actions → https://justlearningmx.github.io/intercambio-regalos/
-- [ ] Prueba de punta a punta con 4 cuentas reales.
+- [x] Prueba de punta a punta con 2 cuentas reales (2026-12-15): sorteo, correo y deshacer sorteo OK. Registro reabierto y link compartido con el grupo.
+- [ ] Sortear con el grupo real.
+- [ ] **Solo si alguien lo pide**, participantes sin Google. El organizador decidió no construirlo antes de tiempo:
+  - A) Login con código por correo (Supabase email OTP). Requiere configurar Brevo como SMTP en Supabase, porque el SMTP por defecto solo envía a miembros del proyecto.
+  - C) Alta manual desde el panel de admin, para alguien sin correo. Contra: el admin ve sus regalos y alguien tiene que avisarle quién le tocó.
 - [ ] (Opcional) Soporte para varios eventos/grupos en el mismo proyecto.
