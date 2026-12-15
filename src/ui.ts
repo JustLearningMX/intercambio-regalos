@@ -51,8 +51,10 @@ export function errorMessage(e: unknown): string {
 export function toast(message: string, kind: 'ok' | 'error' = 'ok'): void {
   const el = h('div', { class: `toast toast--${kind}`, role: kind === 'error' ? 'alert' : 'status' }, message);
   document.body.append(el);
-  setTimeout(() => el.classList.add('toast--out'), 3500);
-  setTimeout(() => el.remove(), 4000);
+  // Los errores se quedan más tiempo para que alcancen a leerse.
+  const ms = kind === 'error' ? 8000 : 3500;
+  setTimeout(() => el.classList.add('toast--out'), ms);
+  setTimeout(() => el.remove(), ms + 500);
 }
 
 /** Deshabilita un botón mientras corre la acción y muestra el error si falla. */

@@ -126,6 +126,8 @@ Google exige página principal, política de privacidad y condiciones del servic
 
 ## 8. Limitaciones conocidas
 
+- Supabase rechaza `DELETE`/`UPDATE` sin `WHERE` en peticiones de la API (pg-safeupdate). Para afectar todas las filas se usa `where true`.
+
 - Un solo evento por proyecto de Supabase.
 - Brevo enviando desde un remitente `@gmail.com` puede caer en spam (por DMARC). Si pasa, usar un dominio propio. De todas formas la app siempre muestra a la pareja.
 - Los proyectos gratuitos de Supabase se pausan después de 7 días sin actividad; se reactivan desde el dashboard.

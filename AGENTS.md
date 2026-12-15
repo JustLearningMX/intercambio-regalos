@@ -41,6 +41,7 @@ src/
 supabase/
   migrations/0001_init.sql esquema, RLS y funciones (fuente de verdad del backend)
   migrations/0002_*.sql    lista de participantes (solo nombres)
+  migrations/0003_*.sql    fix de admin_reset_draw (pg-safeupdate)
   setup.example.sql        plantilla de configuración del evento (admin, remitente, Vault)
 tests/sql.test.mjs         pruebas de seguridad y lógica SQL con PGlite
 .github/workflows/deploy.yml
@@ -67,9 +68,10 @@ Antes de dar por terminado un cambio, corre `npm run build` y `npm run test:sql`
   - Las funciones internas van en el schema `private`, que no está expuesto en la API.
   - Toda función pública nueva necesita `revoke ... from public, anon` y `grant ... to authenticated`.
 - **XSS:** en el frontend no se usa `innerHTML` con datos de usuario; usa `h()` de `src/ui.ts`. Los links pasan por `safeUrl()`. En SQL, el HTML del correo usa `private.html_escape()`.
-- **Migraciones:** son append-only. No edites una migración ya aplicada en producción; crea `0002_*.sql`, etc. `0001` y `0002` ya están aplicadas en producción: **no se editan**. Cada migración nueva se ejecuta a mano en el SQL Editor de Supabase **antes** de publicar el frontend que la usa.
+- **Migraciones:** son append-only. No edites una migración ya aplicada en producción; crea `0002_*.sql`, etc. `0001` a `0003` ya están aplicadas en producción: **no se editan**. Cada migración nueva se ejecuta a mano en el SQL Editor de Supabase **antes** de publicar el frontend que la usa.
 - **Secretos:** nunca en el repo. La API key de Brevo va en Vault. `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` son públicas y van en variables del repo en GitHub.
 - **Pruebas:** cualquier cambio en SQL debe venir con su caso en `tests/sql.test.mjs`.
+- **pg-safeupdate:** en Supabase, todo `DELETE`/`UPDATE` necesita `WHERE`, también dentro de funciones. Para afectar todas las filas usa `where true`. La prueba SQL lo verifica.
 - **Simplicidad:** es una app para un grupo pequeño. Evita frameworks y dependencias nuevas sin una razón clara.
 
 ## Mantener la documentación

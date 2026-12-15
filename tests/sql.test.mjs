@@ -168,5 +168,23 @@ const afterReset = (await db.query('select count(*)::int n from public.pairs')).
 const vis = await as(0, () => db.query('select user_id from public.participants'));
 ok(afterReset === 0 && vis.rows.length === 1, 'reset borra parejas y vuelve a ocultar a la pareja');
 
+// --- pg-safeupdate ---------------------------------------------------------
+// Supabase rechaza DELETE/UPDATE sin WHERE en peticiones de la API (también dentro de
+// funciones). PGlite no tiene esa extensión, así que se revisa el código vigente de
+// cada función (ya aplicadas todas las migraciones).
+const funcs = (await db.query(`
+  select n.nspname || '.' || p.proname as fn, p.prosrc as src
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname in ('public', 'private')`)).rows;
+const unsafe = [];
+for (const { fn, src } of funcs) {
+  const code = src.replace(/--[^\n]*/g, '');
+  for (const stmt of code.split(';')) {
+    const isDml = /(^|\s)(delete\s+from|update\s+[\w.]+\s+set)\s/i.test(stmt) && !/\binsert\b/i.test(stmt);
+    if (isDml && !/\bwhere\b/i.test(stmt)) unsafe.push(`${fn}: ${stmt.trim().replace(/\s+/g, ' ')}`);
+  }
+}
+ok(unsafe.length === 0, `sin DELETE/UPDATE sin WHERE (pg-safeupdate)${unsafe.length ? ' → ' + unsafe.join(' | ') : ''}`);
+
 console.log(failures === 0 ? '\nTODO OK' : `\n${failures} FALLAS`);
 process.exit(failures ? 1 : 0);
