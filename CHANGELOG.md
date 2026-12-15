@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Unreleased]
 
+### Changed
+- **Diálogos de confirmación propios** en lugar de `window.confirm` (`confirmDialog` en `src/ui.ts`, con `<dialog>` nativo): ícono, título, texto, animación y fondo desenfocado; se cierran con Esc o tocando fuera. En acciones destructivas el foco empieza en "Cancelar". "Reenviar correos" ahora también pide confirmación.
+- **Avisos (toasts) rediseñados:** tarjeta translúcida con ícono ✓/!, botón para cerrar, animación y apilado. Textos de los avisos más amables.
+
 ### Fixed
 - **"Deshacer sorteo" no funcionaba en Supabase.** pg-safeupdate rechaza `DELETE` sin `WHERE` en peticiones de la API, y `admin_reset_draw` hacía `delete from public.pairs;`. Lo corrige la migración `0003_fix_reset_draw.sql`.
 - Los avisos de error ahora duran 8 segundos (antes 4) para que alcancen a leerse.

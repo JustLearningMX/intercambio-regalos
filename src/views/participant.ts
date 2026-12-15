@@ -9,7 +9,7 @@ import {
   type Wishlist,
 } from '../api';
 import { supabase, appUrl } from '../supabase';
-import { h, money, safeUrl, toast, withBusy } from '../ui';
+import { confirmDialog, h, money, safeUrl, toast, withBusy } from '../ui';
 
 export interface ParticipantCtx {
   user: User;
@@ -217,7 +217,7 @@ function formView(ctx: ParticipantCtx, current: Wishlist | null): HTMLElement {
     };
     void withBusy(submit, async () => {
       await saveWishlist(wishlist);
-      toast(isNew ? '¡Listo! Ya estás registrado.' : 'Cambios guardados.');
+      toast(isNew ? '¡Listo! Ya estás en el intercambio 🎉' : 'Tus regalos se guardaron.');
       ctx.setEditing(false);
     });
   });
@@ -250,11 +250,18 @@ function summaryView(ctx: ParticipantCtx, mine: Wishlist): HTMLElement {
     {
       class: 'btn btn--danger-ghost',
       type: 'button',
-      onclick: () => {
-        if (!window.confirm('¿Seguro que quieres salirte del intercambio? Se borrarán tus regalos.')) return;
-        void withBusy(leave, async () => {
+      onclick: async () => {
+        const sure = await confirmDialog({
+          tone: 'danger',
+          icon: '👋',
+          title: '¿Salirte del intercambio?',
+          message: 'Se borrarán tus regalos. Puedes volver a registrarte mientras el registro siga abierto.',
+          confirmText: 'Sí, salirme',
+        });
+        if (!sure) return;
+        await withBusy(leave, async () => {
           await leaveEvent();
-          toast('Te saliste del intercambio.');
+          toast('Listo, ya no estás en el intercambio.');
           ctx.rerender();
         });
       },

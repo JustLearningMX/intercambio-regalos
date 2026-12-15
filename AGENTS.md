@@ -67,6 +67,7 @@ Antes de dar por terminado un cambio, corre `npm run build` y `npm run test:sql`
   - Ninguna respuesta de admin debe incluir regalos ni parejas.
   - Las funciones internas van en el schema `private`, que no está expuesto en la API.
   - Toda función pública nueva necesita `revoke ... from public, anon` y `grant ... to authenticated`.
+- **UI:** para confirmar usa `confirmDialog()` y para avisar usa `toast()` (ambos en `src/ui.ts`). Nunca `window.confirm`/`alert`/`prompt`.
 - **XSS:** en el frontend no se usa `innerHTML` con datos de usuario; usa `h()` de `src/ui.ts`. Los links pasan por `safeUrl()`. En SQL, el HTML del correo usa `private.html_escape()`.
 - **Migraciones:** son append-only. No edites una migración ya aplicada en producción; crea `0002_*.sql`, etc. `0001` a `0003` ya están aplicadas en producción: **no se editan**. Cada migración nueva se ejecuta a mano en el SQL Editor de Supabase **antes** de publicar el frontend que la usa.
 - **Secretos:** nunca en el repo. La API key de Brevo va en Vault. `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` son públicas y van en variables del repo en GitHub.

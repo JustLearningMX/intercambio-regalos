@@ -114,7 +114,7 @@ Estilo cálido y navideño, pero sobrio. Mobile-first, con una sola columna de m
 | `--font-body` | system-ui | cuerpo |
 | `--radius` | 16px tarjetas, 10px controles, botones en píldora | |
 
-Componentes: `card`, `btn` (`--primary`, `--secondary`, `--ghost`, `--danger-ghost`, `--lg`, `--sm`), `field`, `gift` (fieldset), `gift-list`, `stat`, `badge`, `toast`, `alert`.
+Componentes: `card`, `btn` (`--primary`, `--secondary`, `--ghost`, `--danger`, `--danger-ghost`, `--lg`, `--sm`), `dialog` (confirmación propia con `confirmDialog()`, tonos `primary`/`danger`; **no usar `window.confirm`/`alert`**), `toasts`/`toast` (avisos apilados con ícono y cerrar; errores 8 s, éxito 3.5 s), `chips`, `field`, `gift` (fieldset), `gift-list`, `stat`, `badge`, `toast`, `alert`.
 
 Móvil: diseño de una columna; en pantallas de hasta 480px los botones de acción van a todo lo ancho (el principal arriba) y bajan márgenes y tamaños de título; con `pointer: coarse` todo botón mide al menos 44px. Se revisa emulando un iPhone de 390px.
 
