@@ -1,5 +1,13 @@
 import type { User } from '@supabase/supabase-js';
-import { getMyWishlist, getPartner, leaveEvent, saveWishlist, type Status, type Wishlist } from '../api';
+import {
+  getMyWishlist,
+  getPartner,
+  leaveEvent,
+  listParticipants,
+  saveWishlist,
+  type Status,
+  type Wishlist,
+} from '../api';
 import { supabase, appUrl } from '../supabase';
 import { h, money, safeUrl, toast, withBusy } from '../ui';
 
@@ -266,7 +274,6 @@ function summaryView(ctx: ParticipantCtx, mine: Wishlist): HTMLElement {
         ? 'Esperando a que el organizador cierre el registro y haga el sorteo. Puedes editar tus regalos mientras tanto.'
         : 'El registro ya cerró. El sorteo será pronto: te llegará un correo.',
     ),
-    h('p', { class: 'muted' }, `Participantes registrados: ${status.participant_count}`),
     h('h3', {}, 'Tus regalos'),
     giftList(mine),
     status.registration_open
@@ -295,5 +302,31 @@ function partnerView(partner: Wishlist, status: Status): HTMLElement {
     ),
     giftList(partner),
     h('p', { class: 'fine' }, '🤫 Shhh… no le digas que te tocó.'),
+  );
+}
+
+/** Quiénes participan: solo nombres, sin regalos ni parejas. */
+export async function participantsListView(status: Status): Promise<HTMLElement> {
+  const people = await listParticipants();
+  return h(
+    'section',
+    { class: 'card' },
+    h('h3', { class: 'card__title' }, `Quiénes participan (${people.length})`),
+    h(
+      'ul',
+      { class: 'chips' },
+      ...people.map((p) =>
+        h('li', { class: p.is_me ? 'chip chip--me' : 'chip' }, p.name, p.is_me ? h('span', { class: 'chip__tag' }, 'Tú') : null),
+      ),
+    ),
+    h(
+      'p',
+      { class: 'fine' },
+      status.drawn
+        ? 'Solo tú sabes quién te tocó. 🤫'
+        : people.length % 2 === 0
+          ? 'Número par: listo para el sorteo cuando cierre el registro.'
+          : 'Por ahora son impares; se necesita un número par para el sorteo.',
+    ),
   );
 }

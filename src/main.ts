@@ -4,7 +4,7 @@ import { getStatus } from './api';
 import { isConfigured, supabase } from './supabase';
 import { errorMessage, h, toast } from './ui';
 import { adminView } from './views/admin';
-import { loginView, participantView } from './views/participant';
+import { loginView, participantsListView, participantView } from './views/participant';
 
 const root = document.getElementById('app')!;
 let editing = false;
@@ -80,7 +80,16 @@ async function render(): Promise<void> {
         rerender: () => void render(),
       }),
     ];
+    // El admin ya ve la lista (con correos) en su panel; a los demás registrados se les muestra solo con nombres.
     if (status.is_admin) sections.push(await adminView(() => void render()));
+    else if (status.is_registered) {
+      // La lista es un extra: si falla, se muestra el resto de la app igual.
+      const list = await participantsListView(status).catch((e: unknown) => {
+        console.warn('No se pudo cargar la lista de participantes', e);
+        return null;
+      });
+      if (list) sections.push(list);
+    }
     if (stale()) return;
     mount(header(session), h('main', { class: 'container' }, ...sections));
   } catch (e) {

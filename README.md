@@ -17,7 +17,7 @@ Stack: **Vite + TypeScript** en **GitHub Pages**, más **Supabase** (Auth con Go
 
 ### 1. Supabase
 1. Crea una cuenta en <https://supabase.com> y un **proyecto nuevo** (plan Free).
-2. Ve a **SQL Editor**, pega todo el contenido de [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) y presiona **Run**.
+2. Ve a **SQL Editor** y ejecuta, **en orden**, cada archivo de [`supabase/migrations/`](supabase/migrations/) (`0001_init.sql`, `0002_list_participants.sql`, …): pega el contenido y presiona **Run**.
 3. Copia `supabase/setup.example.sql` a `supabase/setup.sql` (este archivo no se sube a git). Llena tu correo de admin, el remitente y la API key de Brevo (paso 3), y ejecútalo también en el SQL Editor.
 4. En **Project Settings → API**, copia la **Project URL** y la **anon / publishable key**. Las usarás en los pasos 4 y 5.
 
@@ -75,7 +75,7 @@ Si tú también quieres participar, regístrate como cualquier otra persona desd
 
 **Participantes**
 1. Abren el link de la app y entran con Google.
-2. Escriben su nombre y 3 regalos (con un link de referencia opcional). Pueden editarlos mientras el registro esté abierto.
+2. Escriben su nombre y 3 regalos (con un link de referencia opcional). Pueden editarlos mientras el registro esté abierto, y ven la lista de quiénes participan (solo nombres).
 3. Después del sorteo reciben el correo y ven a su pareja en la app.
 
 **Repetir para otro año:** en el panel usa **Deshacer sorteo** y luego borra a los participantes en Supabase (`delete from participants;`). También puedes crear un proyecto nuevo.

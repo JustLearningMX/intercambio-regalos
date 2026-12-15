@@ -93,6 +93,14 @@ export const saveWishlist = (w: Wishlist) =>
     p_link3: w.link3,
   });
 
+export interface ParticipantName {
+  name: string;
+  is_me: boolean;
+}
+
+/** Nombres de todos los registrados (sin correos ni regalos). Solo para registrados o admin. */
+export const listParticipants = () => rpc<ParticipantName[]>('list_participants');
+
 export const leaveEvent = () => rpc<void>('leave_event');
 
 export const adminOverview = () => rpc<AdminOverview>('admin_overview');

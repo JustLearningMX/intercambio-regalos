@@ -91,6 +91,14 @@ await expectError(as(0, () => db.query(`update public.participants set name='hac
 await expectError(as(0, () => db.query('select * from public.event')), /permission denied/, 'tabla event no legible directamente');
 await expectError(as(0, () => db.query('select private.send_pair_emails($1)', ['x'])), /permission denied/, 'funciones private no ejecutables');
 
+// --- lista de participantes (0002) ----------------------------------------
+await expectError(as(null, () => db.query('select public.list_participants()')), /permission denied/, 'anon no ve la lista');
+await expectError(as(5, () => db.query('select public.list_participants()')), /Regístrate/, 'no registrado no ve la lista');
+const lista = (await as(1, () => db.query('select public.list_participants() l'))).rows[0].l;
+ok(lista.length === 5 && lista.filter((p) => p.is_me).length === 1 && lista.find((p) => p.is_me).name === 'Persona 2',
+  'registrado ve los 5 nombres y se identifica a sí mismo');
+ok(lista.every((p) => Object.keys(p).sort().join() === 'is_me,name'), 'la lista solo trae nombre e is_me (sin email, regalos ni ids)');
+
 // --- quitar persona ------------------------------------------------------
 await expectError(as(0, () => db.query('select public.admin_remove_participant($1)', [U[4]])), /Solo el administrador/, 'no-admin no puede quitar');
 await as(3, () => db.query('select public.admin_remove_participant($1)', [U[4]]));

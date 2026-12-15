@@ -192,6 +192,23 @@ a { color: var(--c-accent); }
 .partner .gift-list { text-align: left; }
 .partner__name { font-size: 2.2rem; color: var(--c-primary); }
 
+/* Lista de participantes -------------------------------------------------- */
+.card__title { margin-top: 0; }
+.chips { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.chip--me { border-color: var(--c-gold); background: #fdf3df; font-weight: 600; }
+.chip__tag { font-size: 0.7rem; font-weight: 700; color: #fff; background: var(--c-primary); border-radius: 999px; padding: 0.05rem 0.45rem; }
+
 /* Admin ------------------------------------------------------------------ */
 .admin { border-top: 4px solid var(--c-gold); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; margin: 1rem 0; }

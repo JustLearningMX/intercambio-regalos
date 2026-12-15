@@ -53,6 +53,7 @@ Restricciones: nombre ≤ 60, regalo ≤ 200, links opcionales que deben empezar
 |---|---|---|
 | `get_status()` | autenticado | estado del evento, conteo, si estoy registrado, si me quitaron o soy admin |
 | `save_wishlist(name, gift1..3, link1..3)` | autenticado | alta o edición; solo con el registro abierto y si no fue quitado |
+| `list_participants()` | registrado o admin | nombres de todos los registrados + `is_me` (sin email, regalos, ids ni parejas) |
 | `leave_event()` | autenticado | salirse; solo con el registro abierto |
 | `admin_overview()` | admin | estado, `user_id`, nombres, emails y estado de los correos (**sin regalos ni parejas**) |
 | `admin_set_registration(open)` | admin | abrir o cerrar el registro (no se puede reabrir después del sorteo) |
@@ -96,7 +97,7 @@ Restricciones: nombre ≤ 60, regalo ≤ 200, links opcionales que deben empezar
 | no | no | sí | Formulario de alta |
 | no | no | no | "Registro cerrado" |
 
-Si es admin, además se muestra el panel del organizador.
+Si es admin, además se muestra el panel del organizador. Si no es admin pero está registrado, se muestra la tarjeta **"Quiénes participan"** (solo nombres).
 
 ## 6. Diseño visual
 

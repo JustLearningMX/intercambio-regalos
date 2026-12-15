@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ## [Unreleased]
 
 ### Added
+- Lista **"Quiénes participan"** para los participantes registrados: solo nombres, sin correos, regalos ni parejas, y marca "Tú" en el propio. Va en la migración `0002_list_participants.sql` (`list_participants()`). Si falla, la app sigue funcionando sin la lista.
 - El admin puede **quitar a una persona** de la lista antes del sorteo (`admin_remove_participant`). Se borran sus regalos y queda en `removed_users`, por lo que no puede volver a registrarse.
 
 - Páginas `privacidad.html` y `terminos.html` (build multipágina de Vite) y pie con sus links. Google las exige para publicar la app OAuth en producción.
@@ -14,6 +15,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Changed
 - UI móvil: objetivos táctiles de 44px o más, botones a todo lo ancho y espaciados compactos en pantallas de hasta 480px. Teclados y autocorrección adecuados por campo: URL sin mayúsculas, nombre con mayúsculas por palabra.
+- Se quitó la línea "Participantes registrados: N" del resumen, porque la nueva lista ya muestra el conteo.
 - Panel: se oculta "Reabrir registro" después del sorteo y la fecha del sorteo se muestra en formato corto.
 - Se eliminó el código de invitación: cualquier cuenta de Google puede registrarse. Se quitaron `event.invite_code`, `admin_regenerate_invite_code` y `src/invite.ts`. `save_wishlist` ya no recibe código.
 - El panel muestra "Link para compartir" (la URL de la app) en lugar del link de invitación.
