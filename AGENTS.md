@@ -83,13 +83,15 @@ Con cada cambio relevante, actualiza en el mismo commit:
 ## Restricciones del entorno
 
 - No hagas push ni crees repos remotos sin que el usuario lo pida.
+- **Push:** la llave SSH de esta máquina es de otra cuenta (`hiramchavezmx`). Este repo usa un remote HTTPS con `gh auth git-credential`, configurado en `.git/config` local. No lo cambies a SSH.
 - No escribas en el repo/sitio personal `justlearningmx.github.io`. Este proyecto se publica en su propio repo, como sitio de proyecto.
 
 ## Pendientes / roadmap
 
-- [ ] Crear el proyecto en Supabase, aplicar `0001_init.sql` y `setup.sql`.
+- [x] Crear el proyecto en Supabase (`qhkdgxanrrmrtiisjzjd`) y aplicar `0001_init.sql`.
+- [ ] Ejecutar `setup.sql` (admin, remitente, key de Brevo).
 - [ ] Configurar el OAuth de Google (Google Cloud + Supabase). Para publicarla en producción se necesitan la página principal y los links de privacidad y condiciones desplegados en Pages.
 - [ ] Crear la cuenta de Brevo y verificar el remitente.
-- [ ] Crear el repo en GitHub, poner las variables y activar Pages con GitHub Actions.
+- [x] Crear el repo en GitHub (`JustLearningMX/intercambio-regalos`, público), poner las variables y activar Pages con GitHub Actions → https://justlearningmx.github.io/intercambio-regalos/
 - [ ] Prueba de punta a punta con 4 cuentas reales.
 - [ ] (Opcional) Soporte para varios eventos/grupos en el mismo proyecto.
