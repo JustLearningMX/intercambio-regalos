@@ -72,7 +72,7 @@ function renderAdmin(o: AdminOverview, rerender: () => void): HTMLElement {
   });
 
   const drawHint = drawn
-    ? `Sorteo realizado el ${new Date(o.drawn_at!).toLocaleString('es-MX')}.`
+    ? `Sorteo realizado: ${new Date(o.drawn_at!).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })}`
     : o.registration_open
       ? 'Cierra el registro para poder sortear.'
       : !isEven
@@ -101,7 +101,7 @@ function renderAdmin(o: AdminOverview, rerender: () => void): HTMLElement {
 
     h('h3', {}, 'Sorteo'),
     h('p', { class: 'muted' }, drawHint),
-    h('div', { class: 'actions actions--start' }, toggleBtn, drawn ? resendBtn : drawBtn, drawn ? resetBtn : null),
+    h('div', { class: 'actions actions--start' }, drawn ? null : toggleBtn, drawn ? resendBtn : drawBtn, drawn ? resetBtn : null),
 
     h('h3', {}, `Registrados (${count})`),
     count === 0

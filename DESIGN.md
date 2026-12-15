@@ -115,6 +115,8 @@ Estilo cálido y navideño, pero sobrio. Mobile-first, con una sola columna de m
 
 Componentes: `card`, `btn` (`--primary`, `--secondary`, `--ghost`, `--danger-ghost`, `--lg`, `--sm`), `field`, `gift` (fieldset), `gift-list`, `stat`, `badge`, `toast`, `alert`.
 
+Móvil: diseño de una columna; en pantallas de hasta 480px los botones de acción van a todo lo ancho (el principal arriba) y bajan márgenes y tamaños de título; con `pointer: coarse` todo botón mide al menos 44px. Se revisa emulando un iPhone de 390px.
+
 Accesibilidad: foco visible en dorado, `aria-live` en el contenedor, `role=alert` en los errores, `prefers-reduced-motion` respetado y contraste AA en texto y botones.
 
 ## 7. Páginas legales

@@ -45,8 +45,40 @@ export function loginView(): HTMLElement {
       h('li', {}, 'Escribe tu nombre y 3 opciones de regalo.'),
       h('li', {}, 'Espera el sorteo: te llegará un correo con tu pareja.'),
     ),
+    isEmbeddedBrowser() ? embeddedBrowserWarning() : null,
     button,
     h('p', { class: 'fine' }, 'Nadie más ve tus regalos: solo la persona que te toque.'),
+  );
+}
+
+/**
+ * Navegadores internos de apps (Instagram, Facebook, TikTok, WebView de Android…).
+ * Google bloquea el login OAuth en ellos (error 403 disallowed_useragent).
+ */
+function isEmbeddedBrowser(): boolean {
+  return /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|; wv\)/i.test(
+    navigator.userAgent,
+  );
+}
+
+function embeddedBrowserWarning(): HTMLElement {
+  const copy = h('button', { class: 'btn btn--ghost btn--sm', type: 'button' }, 'Copiar link');
+  copy.addEventListener('click', () =>
+    void withBusy(copy, async () => {
+      await navigator.clipboard.writeText(appUrl());
+      toast('Link copiado. Pégalo en Chrome o Safari.');
+    }),
+  );
+  return h(
+    'div',
+    { class: 'alert alert--left', role: 'alert' },
+    h('strong', {}, 'Abre esta página en Chrome o Safari.'),
+    h(
+      'p',
+      {},
+      'Estás en el navegador interno de otra app y Google no permite iniciar sesión aquí. Toca el menú (⋯ o ⋮) y elige "Abrir en el navegador", o copia el link.',
+    ),
+    copy,
   );
 }
 
@@ -109,8 +141,10 @@ function formView(ctx: ParticipantCtx, current: Wishlist | null): HTMLElement {
         h('input', {
           name: `gift${n}`,
           required: true,
+          autocapitalize: 'sentences',
+          enterkeyhint: 'next',
           maxlength: 200,
-          placeholder: n === 1 ? 'Ej. Taza de cerámica con diseño navideño' : '',
+          placeholder: n === 1 ? 'Ej. Taza navideña de cerámica' : '',
           value: current?.[`gift${n}`] ?? '',
         }),
       ),
@@ -119,6 +153,11 @@ function formView(ctx: ParticipantCtx, current: Wishlist | null): HTMLElement {
         h('input', {
           name: `link${n}`,
           type: 'url',
+          inputmode: 'url',
+          autocapitalize: 'off',
+          autocorrect: 'off',
+          spellcheck: 'false',
+          enterkeyhint: n === 3 ? 'done' : 'next',
           maxlength: 500,
           placeholder: 'https://…',
           value: current?.[`link${n}`] ?? '',
@@ -139,7 +178,7 @@ function formView(ctx: ParticipantCtx, current: Wishlist | null): HTMLElement {
       h('strong', {}, money(status.gift_budget)),
       '. Pon 3 opciones; tu pareja elegirá una.',
     ),
-    field('Tu nombre', h('input', { name: 'name', required: true, maxlength: 60, value: defaultName, autocomplete: 'name' })),
+    field('Tu nombre', h('input', { name: 'name', required: true, maxlength: 60, value: defaultName, autocomplete: 'name', autocapitalize: 'words', enterkeyhint: 'next' })),
     giftFieldset(1),
     giftFieldset(2),
     giftFieldset(3),

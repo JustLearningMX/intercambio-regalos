@@ -100,6 +100,8 @@ a { color: var(--c-accent); }
 .muted { color: var(--c-muted); }
 .fine { font-size: 0.85rem; color: var(--c-muted); margin-top: 1rem; }
 .hint { color: var(--c-ok); font-weight: 600; }
+.alert--left { text-align: left; margin: 0 0 1rem; display: grid; gap: 0.5rem; justify-items: start; }
+.alert--left p { margin: 0; }
 .alert {
   background: #fff4e5;
   border: 1px solid #f3d3a5;
@@ -251,10 +253,41 @@ a { color: var(--c-accent); }
   box-shadow: var(--shadow);
   transition: opacity 0.4s ease;
   z-index: 10;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
 }
 .toast--ok { background: var(--c-primary); }
 .toast--error { background: var(--c-accent); }
 .toast--out { opacity: 0; }
+
+/* Móvil ------------------------------------------------------------------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+
+/* Dedos: objetivos táctiles de al menos 44px (WCAG 2.5.5 / guías de iOS). */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .btn--sm { min-height: 40px; padding-inline: 1rem; }
+  .field input { min-height: 46px; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.65rem; }
+  h2 { font-size: 1.3rem; }
+  .container { padding: 1rem 0.75rem 2.5rem; gap: 1rem; }
+  .card { padding: 1.15rem; border-radius: 14px; }
+  .hero { margin-top: 0.5rem; padding: 2rem 1.15rem; }
+  .lead { font-size: 1rem; }
+  .gift { padding: 0.6rem 0.75rem 0.85rem; }
+  .partner__name { font-size: 1.8rem; }
+  .topbar { padding: 0.6rem 0.75rem; gap: 0.5rem; }
+  .topbar__user { font-size: 0.75rem; }
+  /* Botones de acción a todo lo ancho, el principal arriba. */
+  .actions { flex-direction: column-reverse; align-items: stretch; }
+  .actions--start { flex-direction: column; }
+  .actions .btn, .hero .btn--lg { width: 100%; }
+  .people li { flex-wrap: wrap; align-items: center; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation-duration: 2s; }

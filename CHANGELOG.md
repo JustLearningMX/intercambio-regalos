@@ -10,7 +10,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 - Páginas `privacidad.html` y `terminos.html` (build multipágina de Vite) y pie con sus links. Google las exige para publicar la app OAuth en producción.
 
+- Aviso en el login cuando se abre desde el navegador interno de Instagram, Facebook, TikTok o similares, donde Google bloquea el inicio de sesión, con botón para copiar el link.
+
 ### Changed
+- UI móvil: objetivos táctiles de 44px o más, botones a todo lo ancho y espaciados compactos en pantallas de hasta 480px. Teclados y autocorrección adecuados por campo: URL sin mayúsculas, nombre con mayúsculas por palabra.
+- Panel: se oculta "Reabrir registro" después del sorteo y la fecha del sorteo se muestra en formato corto.
 - Se eliminó el código de invitación: cualquier cuenta de Google puede registrarse. Se quitaron `event.invite_code`, `admin_regenerate_invite_code` y `src/invite.ts`. `save_wishlist` ya no recibe código.
 - El panel muestra "Link para compartir" (la URL de la app) en lugar del link de invitación.
 
