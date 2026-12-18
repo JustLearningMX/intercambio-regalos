@@ -139,6 +139,29 @@ for (let i = 0; i < 6; i++) {
   ok(JSON.stringify(rows) === JSON.stringify(expected) && pr.length === 1, `usuario ${i + 1} ve solo su fila y la de su pareja`);
 }
 
+// --- verificación del sorteo (0004) ------------------------------------------
+const verify = async () => (await as(3, () => db.query('select public.admin_verify_draw() v'))).rows[0].v;
+await expectError(as(null, () => db.query('select public.admin_verify_draw()')), /permission denied/, 'anon no verifica el sorteo');
+await expectError(as(0, () => db.query('select public.admin_verify_draw()')), /Solo el administrador/, 'no-admin no verifica el sorteo');
+const v1 = await verify();
+ok(v1.ok && v1.participants === 6 && v1.assigned === 6 && v1.without_partner === 0 && v1.duplicated === 0 && v1.not_mutual === 0 && v1.self_paired === 0,
+  `verificación OK tras el sorteo: ${JSON.stringify(v1)}`);
+ok(!/0000-0000|@x\.com|Persona|Ana/.test(JSON.stringify(v1)), 'la verificación no expone ids, correos ni nombres');
+
+// Sorteos dañados a propósito (como superusuario) para ver que los detecta.
+await db.exec(`delete from public.pairs where user_id = '${U[0]}'`);
+const v2 = await verify();
+ok(!v2.ok && v2.without_partner === 1 && v2.not_mutual === 1 && v2.assigned === 5, 'detecta a alguien sin pareja y una pareja no mutua');
+await db.exec(`delete from public.pairs where true;
+  insert into public.pairs (user_id, partner_id) values
+  ('${U[0]}','${U[1]}'),('${U[1]}','${U[2]}'),('${U[2]}','${U[3]}'),
+  ('${U[3]}','${U[4]}'),('${U[4]}','${U[5]}'),('${U[5]}','${U[0]}')`);
+const v3 = await verify();
+ok(!v3.ok && v3.not_mutual === 6 && v3.duplicated === 0, 'detecta parejas no mutuas (cadena en lugar de parejas)');
+await db.exec('delete from public.pairs where true');
+for (const p of pairs) await db.query('insert into public.pairs (user_id, partner_id) values ($1, $2)', [p.user_id, p.partner_id]);
+ok((await verify()).ok, 'parejas originales restauradas');
+
 // --- correos --------------------------------------------------------------
 const reqs = (await db.query('select * from net.requests order by id')).rows;
 const anaReq = reqs.find((r) => r.body.htmlContent.includes('Ana editada') && r.body.to[0].email !== 'u1@x.com');
@@ -167,6 +190,8 @@ await as(3, () => db.query('select public.admin_reset_draw()'));
 const afterReset = (await db.query('select count(*)::int n from public.pairs')).rows[0].n;
 const vis = await as(0, () => db.query('select user_id from public.participants'));
 ok(afterReset === 0 && vis.rows.length === 1, 'reset borra parejas y vuelve a ocultar a la pareja');
+const v4 = await verify();
+ok(!v4.ok && !v4.drawn && v4.without_partner === 6, 'sin sorteo la verificación no da OK');
 
 // --- pg-safeupdate ---------------------------------------------------------
 // Supabase rechaza DELETE/UPDATE sin WHERE en peticiones de la API (también dentro de

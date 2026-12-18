@@ -5,18 +5,22 @@ import {
   adminResendEmails,
   adminResetDraw,
   adminSetRegistration,
+  adminVerifyDraw,
   type AdminOverview,
   type AdminParticipant,
+  type DrawCheck,
 } from '../api';
 import { appUrl } from '../supabase';
 import { confirmDialog, h, money, toast, withBusy, type ConfirmOptions } from '../ui';
 
 export async function adminView(rerender: () => void): Promise<HTMLElement> {
   const o = await adminOverview();
-  return renderAdmin(o, rerender);
+  // La verificación es informativa: si falla (p. ej., falta la migración 0004), el panel se muestra igual.
+  const check = o.drawn_at ? await adminVerifyDraw().catch(() => null) : undefined;
+  return renderAdmin(o, check, rerender);
 }
 
-function renderAdmin(o: AdminOverview, rerender: () => void): HTMLElement {
+function renderAdmin(o: AdminOverview, check: DrawCheck | null | undefined, rerender: () => void): HTMLElement {
   const count = o.participants.length;
   const isEven = count >= 2 && count % 2 === 0;
   const drawn = o.drawn_at !== null;
@@ -160,6 +164,7 @@ function renderAdmin(o: AdminOverview, rerender: () => void): HTMLElement {
 
     h('h3', {}, 'Sorteo'),
     h('p', { class: 'muted' }, drawHint),
+    drawn ? drawCheckView(check) : null,
     h('div', { class: 'actions actions--start' }, drawn ? null : toggleBtn, drawn ? resendBtn : drawBtn, drawn ? resetBtn : null),
 
     h('h3', {}, `Registrados (${count})`),
@@ -180,6 +185,41 @@ function renderAdmin(o: AdminOverview, rerender: () => void): HTMLElement {
           ),
         ),
     h('p', { class: 'fine' }, 'Por diseño, aquí no se muestran los regalos ni las parejas. Solo puedes quitar personas antes del sorteo.'),
+  );
+}
+
+/** Resultado de admin_verify_draw: solo conteos, nunca nombres ni parejas. */
+function drawCheckView(c: DrawCheck | null | undefined): HTMLElement {
+  if (!c) {
+    return h('p', { class: 'verify verify--unknown' }, 'No se pudo verificar el sorteo. Recarga la página; si sigue, revisa que la migración 0004 esté aplicada.');
+  }
+  if (c.ok) {
+    return h(
+      'div',
+      { class: 'verify verify--ok' },
+      h('strong', {}, '✓ Sorteo verificado'),
+      h(
+        'ul',
+        {},
+        h('li', {}, `${c.participants} de ${c.participants} participantes con pareja (${c.participants / 2} parejas)`),
+        h('li', {}, 'Todas las parejas son mutuas y nadie se repite'),
+        h('li', {}, 'Nadie quedó fuera ni consigo mismo'),
+      ),
+    );
+  }
+  const problems = [
+    c.assigned !== c.participants ? `${c.assigned} asignaciones para ${c.participants} participantes` : null,
+    c.without_partner ? `Sin pareja: ${c.without_partner}` : null,
+    c.duplicated ? `Repetidos: ${c.duplicated}` : null,
+    c.not_mutual ? `Asignaciones no mutuas: ${c.not_mutual}` : null,
+    c.self_paired ? `Consigo mismo: ${c.self_paired}` : null,
+  ].filter((p): p is string => p !== null);
+  return h(
+    'div',
+    { class: 'verify verify--bad', role: 'alert' },
+    h('strong', {}, '✖ El sorteo no pasó la verificación'),
+    h('ul', {}, ...problems.map((p) => h('li', {}, p))),
+    h('p', {}, 'Deshaz el sorteo y vuelve a sortear antes de avisar al grupo.'),
   );
 }
 

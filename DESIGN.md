@@ -61,6 +61,7 @@ Restricciones: nombre ≤ 60, regalo ≤ 200, links opcionales que deben empezar
 | `admin_draw(app_url)` | admin | sorteo y encolado de correos |
 | `admin_resend_emails(app_url)` | admin | reenvía los correos |
 | `admin_reset_draw()` | admin | borra las parejas (para pruebas o para repetir el sorteo) |
+| `admin_verify_draw()` | admin | verifica el sorteo con **solo conteos** (participantes, asignaciones, sin pareja, repetidos, no mutuas, consigo mismo y `ok`), sin nombres ni ids |
 
 ## 4. Seguridad y privacidad
 
@@ -75,6 +76,7 @@ Restricciones: nombre ≤ 60, regalo ≤ 200, links opcionales que deben empezar
 - Las escrituras pasan solo por funciones `SECURITY DEFINER` con `search_path = ''`.
 - El correo del participante se toma del JWT (`auth.jwt()->>'email'`), no de lo que mande el cliente.
 - Sorteo y altas se serializan con un lock sobre `event` (`FOR UPDATE` contra `FOR SHARE`).
+- **Integridad del sorteo:** la tabla `pairs` la garantiza por sí misma: `user_id` es PK (una pareja por persona), `partner_id` es `UNIQUE` (a nadie le tocan dos) y `check (user_id <> partner_id)` (nadie consigo mismo). `admin_draw` revisa que el número sea par y corre en una sola transacción. Después del sorteo, el panel llama a `admin_verify_draw()` y muestra "✓ Sorteo verificado" o la lista de problemas, sin revelar parejas.
 - La aleatoriedad viene de `gen_random_uuid()`, que usa el generador criptográfico de Postgres.
 - **Entrada abierta:** cualquier cuenta de Google puede registrarse (decisión del organizador, 2026-12-15; se quitó el código de invitación). El control es manual: el admin revisa la lista y quita a quien no corresponda, antes de cerrar el registro. Para volver a admitir a alguien: `delete from public.removed_users where email = ...` en SQL.
 - En el frontend se construye el DOM sin `innerHTML` y se filtran las URLs (`safeUrl`).

@@ -42,6 +42,7 @@ supabase/
   migrations/0001_init.sql esquema, RLS y funciones (fuente de verdad del backend)
   migrations/0002_*.sql    lista de participantes (solo nombres)
   migrations/0003_*.sql    fix de admin_reset_draw (pg-safeupdate)
+  migrations/0004_*.sql    admin_verify_draw: verificación del sorteo con solo conteos
   setup.example.sql        plantilla de configuración del evento (admin, remitente, Vault)
 tests/sql.test.mjs         pruebas de seguridad y lógica SQL con PGlite
 .github/workflows/deploy.yml

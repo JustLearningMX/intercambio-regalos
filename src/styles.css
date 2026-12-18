@@ -401,3 +401,18 @@ body { -webkit-tap-highlight-color: transparent; }
   .btn { transition: none; }
   .toast, .toast--out, .dialog__panel, .dialog::backdrop, .dialog--closing .dialog__panel { animation-duration: 0.01s; }
 }
+
+/* Verificación del sorteo (panel admin) ----------------------------------- */
+.verify {
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.verify ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+.verify p { margin: 0.5rem 0 0; }
+.verify--ok { background: #e3f3e9; border: 1px solid #b9dfc8; color: var(--c-ok); }
+.verify--ok ul { color: var(--c-ink); }
+.verify--bad { background: #fdeee6; border: 1px solid #f2c4ad; color: var(--c-warn); }
+.verify--bad ul, .verify--bad p { color: var(--c-ink); }
+.verify--unknown { background: #fff4e5; border: 1px solid #f3d3a5; color: var(--c-ink); }

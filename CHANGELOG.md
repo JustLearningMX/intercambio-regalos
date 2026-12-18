@@ -14,6 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Los avisos de error ahora duran 8 segundos (antes 4) para que alcancen a leerse.
 
 ### Added
+- **Verificación del sorteo** en el panel del admin: después de sortear aparece "✓ Sorteo verificado" (todos con exactamente una pareja, parejas mutuas, nadie repetido, fuera ni consigo mismo) o, en rojo, qué falló. Usa la migración `0004_verify_draw.sql` (`admin_verify_draw()`), que devuelve **solo conteos**: no revela parejas, nombres ni ids. Las pruebas SQL dañan el sorteo a propósito para comprobar que lo detecta.
 - Prueba que revisa que ninguna función vigente tenga `DELETE`/`UPDATE` sin `WHERE`, porque PGlite no reproduce pg-safeupdate.
 - Lista **"Quiénes participan"** para los participantes registrados: solo nombres, sin correos, regalos ni parejas, y marca "Tú" en el propio. Va en la migración `0002_list_participants.sql` (`list_participants()`). Si falla, la app sigue funcionando sin la lista.
 - El admin puede **quitar a una persona** de la lista antes del sorteo (`admin_remove_participant`). Se borran sus regalos y queda en `removed_users`, por lo que no puede volver a registrarse.

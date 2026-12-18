@@ -69,7 +69,8 @@ npm run test:sql             # pruebas de la BD con PGlite (no necesita Supabase
 3. Revisa la lista de registrados. Si se coló alguien que no es del grupo, presiona **Quitar**: se borran sus regalos y ya no puede volver a registrarse.
 4. Cuando ya estén todos, presiona **Cerrar registro**. El panel te avisa si el número es impar.
 5. Presiona **🎲 Hacer el sorteo**. Se arman las parejas y se mandan los correos.
-6. Revisa en la lista que cada correo diga `✉ enviado`. Si alguno falla, usa **Reenviar correos**.
+6. Revisa el recuadro **✓ Sorteo verificado**: confirma que todos tienen exactamente una pareja, que las parejas son mutuas y que nadie se repite ni quedó fuera, sin mostrarte quién le tocó a quién. Si sale en rojo, usa **Deshacer sorteo** y vuelve a sortear.
+7. Revisa en la lista que cada correo diga `✉ enviado`. Si alguno falla, usa **Reenviar correos**.
 
 Si tú también quieres participar, regístrate como cualquier otra persona desde la misma pantalla.
 

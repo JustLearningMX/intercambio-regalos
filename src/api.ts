@@ -93,6 +93,18 @@ export const saveWishlist = (w: Wishlist) =>
     p_link3: w.link3,
   });
 
+/** Conteos de la verificación del sorteo (sin nombres ni parejas). */
+export interface DrawCheck {
+  drawn: boolean;
+  participants: number;
+  assigned: number;
+  without_partner: number;
+  duplicated: number;
+  not_mutual: number;
+  self_paired: number;
+  ok: boolean;
+}
+
 export interface ParticipantName {
   name: string;
   is_me: boolean;
@@ -111,3 +123,4 @@ export const adminDraw = (appUrl: string) =>
   rpc<{ participants: number; emails_queued: number }>('admin_draw', { p_app_url: appUrl });
 export const adminResendEmails = (appUrl: string) => rpc<number>('admin_resend_emails', { p_app_url: appUrl });
 export const adminResetDraw = () => rpc<void>('admin_reset_draw');
+export const adminVerifyDraw = () => rpc<DrawCheck>('admin_verify_draw');
